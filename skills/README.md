@@ -11,74 +11,87 @@ Skills are structured prompt templates that can be invoked via `/skill-name` in 
 - Describing each node's requirements in conversation
 - Following `docs/workflow.md` step by step
 
-## Available Skills (If You Want Them)
+## Skill Concepts (Not Included in This Template)
 
-This workflow includes reference skill definitions:
+This template does **not include** actual skill definition files. Skills are optional, and you can create your own if needed.
 
-### `gongzhonghao-orchestrator`
+**Three useful skill concepts** you might want to implement:
+
+### 1. Workflow Orchestrator
 Coordinates the complete workflow from topic to delivery.
 
 **Use when**: Starting a new article from scratch
 
-**What it does**:
-- Guides through intake mode decision
-- Coordinates research → draft → review → title → visual → layout
-- Ensures quality gates are checked
+**What it should do**:
+- Guide through intake mode decision
+- Coordinate research → draft → review → title → visual → layout
+- Ensure quality gates are checked
 
-### `gongzhonghao-article-writer`
+### 2. Article Writer Assistant
 Assists with article drafting following style guidelines.
 
 **Use when**: Writing the draft after article package is ready
 
-**What it does**:
-- Reads style-guide.md
-- Implements Human Originality Rule
-- Runs check_ai_flavor.py per section
+**What it should do**:
+- Read style-guide.md
+- Implement Human Originality Rule
+- Run check_ai_flavor.py per section
 
-### `gongzhonghao-article-reviewer`
+### 3. Content Reviewer
 Performs 8-dimension content review.
 
 **Use when**: Draft is complete and needs review
 
-**What it does**:
-- Reviews in fresh context (important!)
-- Scores 8 dimensions
-- Freezes Approved Claims
-- Outputs review.md
+**What it should do**:
+- Review in fresh context (important!)
+- Score 8 dimensions
+- Freeze Approved Claims
+- Output review.md
 
 **Important**: This must run in a NEW session (not the writing session).
 
-## How to Install (Claude Code)
+---
 
-If Claude Code supports custom skills in your version:
+**Note**: These are conceptual descriptions. You can implement them as Claude Code skills, or simply follow the workflow manually using the templates and documentation.
 
-1. **Copy skill definitions**:
+## How to Create Your Own Skills (Optional)
+
+If you want to create skills for Claude Code:
+
+1. **Create skill directories**:
 ```bash
-# The skill definitions are in skills/ directory
-# Copy them to your Claude Code skills directory (platform-specific)
+mkdir -p skills/workflow-orchestrator
+mkdir -p skills/article-writer
+mkdir -p skills/content-reviewer
 ```
 
-2. **Verify installation**:
+2. **Write skill definitions**:
+Create `SKILL.md` in each directory with:
+- Skill instructions
+- Templates to use
+- Quality checks to run
+- Output format
+
+3. **Install to Claude Code**:
+Copy the skill directories to your Claude Code skills directory (platform-specific)
+
+4. **Verify and use**:
 ```bash
 # In Claude Code, type:
 /help
 
-# You should see the skills listed
+# You should see your skills listed
+# Then invoke with:
+/workflow-orchestrator
 ```
 
-3. **Invoke a skill**:
-```bash
-# In Claude Code conversation:
-/gongzhonghao-orchestrator
-```
+## Skill Structure (If You Create Them)
 
-## Skill Structure
-
-Each skill directory contains:
+If you decide to create skills, each should contain:
 ```
-skills/gongzhonghao-orchestrator/
+skills/your-skill-name/
 ├── SKILL.md              # Skill definition and instructions
-└── README.md             # Skill documentation
+└── README.md             # Skill documentation (optional)
 ```
 
 ## Alternative: Use Without Skills
