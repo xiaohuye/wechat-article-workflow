@@ -1,0 +1,6 @@
+markdown
+beautifulsoup4
+jieba
+requests
+lxml
+python-dateutil
