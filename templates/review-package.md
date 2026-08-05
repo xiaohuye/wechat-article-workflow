@@ -94,6 +94,31 @@ replacement title.
 - Concrete observation or author judgment:
 - Source friction:
 
+## Prose revision pass (added 2026-08-05, from human-writing revision.md)
+
+Run after the draft is complete, never during first-draft generation.
+Source: `docs/gongzhonghao/human-writing-source/references/revision.md`.
+
+- Model-swappable test (which paragraphs could any other model have written
+  verbatim? Those paragraphs get a material source, author trade-off, or
+  concrete object added — or get cut. Do not fake voice by sprinkling
+  「我觉得」「说真的」):
+- Compression test (would deleting one third change anything?):
+- Per-paragraph material source (tag each paragraph's backing material;
+  paragraphs whose only source is "the previous paragraph implies it" get cut):
+- Ending test (re-read with the last two paragraphs removed; final-paragraph
+  re-summary deleted; era/civilization/future big words checked):
+- Sentence read-aloud (main trunk early, pauses land, no drumbeat short
+  paragraphs; see style-guide Sentence-Level Rhythm):
+- Cold read (forget the rules, then answer):
+  - Where did I believe the author actually knows this?
+  - Where did I want to keep reading?
+  - Which paragraphs read as a person working a problem vs. a model filling
+    a writing task?
+  - Which sentence claims more than the materials support?
+  - At which sentence had the article already ended?
+- Script rerun after fixes (`python scripts/check_ai_flavor.py <draft>`):
+
 ## Human originality check
 
 - Trigger:

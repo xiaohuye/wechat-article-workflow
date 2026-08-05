@@ -108,6 +108,67 @@ Every article needs at least **1 shareable quote** — a one-sentence insight th
 
 **Test**: Would you copy-paste this to share? If no, it's not shareable yet.
 
+### Reader-Question Advancement (added 2026-08-05, from human-writing)
+
+Paragraphs advance on the reader's next question, not on a pre-built
+起承转合 skeleton. After finishing a paragraph, ask one question: what does
+the reader most want to know now?
+
+Five natural advancement relations (alternate freely; never freeze them into
+a fixed five-section frame):
+
+- Tell what happened → the reader asks why.
+- Give a judgment → the reader asks what it rests on.
+- Show someone's situation → the reader asks what they did next.
+- Explain the usual case → the reader asks what is different this time.
+- Give the result → the reader asks where it went wrong in the middle.
+
+Rules:
+
+- The next paragraph picks up an object, action, or result from the previous
+  one. Do not bridge with signposts like 「更深一层」「真正的问题是」.
+- Do not open by naming the article's categories (两个成本、三层原因、四个
+  阶段). Classification comes from the materials, not instead of the article.
+- A detour must grow from a word in front of it and come back carrying one
+  new thing (evidence, a scale, a counterexample). If the original judgment
+  stands untouched after the detour, it was a knowledge exhibition — cut it.
+
+## Sentence-Level Rhythm (added 2026-08-05, from human-writing)
+
+Structure rules above govern the article; these govern the sentence. Source:
+`docs/gongzhonghao/human-writing-source/references/forum-prose.md` (MIT);
+integration notes and adjudications in
+`docs/gongzhonghao/human-writing-integration.md`.
+
+- **Main trunk first**: put the actor and the action at the front; hang time,
+  cause, condition, and examples after it. A sentence with three or four 「的」
+  before the noun should be rebuilt.
+  - ❌ 在经历了长达数年且始终缺乏稳定收入来源的反复尝试以后，最终促使他改变原有方向的，是一次来自老同事的邀请。
+  - ✅ 他折腾了几年，一直没挣到稳定的钱。后来老同事找过来，问他愿不愿意一起做项目，他才换了方向。
+- **Cut conjunctions by half**: 因为/所以/但是/同时/此外/然而 — Chinese clauses
+  join on word order and sense. Delete half; if reading doesn't break, don't
+  put them back. Script flag: `conj_density` (>7 per 1000 characters).
+- **De-nominalize verbs**: 「进行了调整」→「改了」, 「实现了收入的增长」→「多挣了多少」.
+  Script flag: `nominalization`.
+- **Sentence length needs highs and lows**: human prose puts a 10-character
+  sentence next to a 40-character one. Script flag: `sentence_cv` (<0.42 means
+  every sentence is the same size).
+- **Repeat the word that deserves repeating**: a keyword can appear four times
+  in one paragraph. Cycling synonyms to dodge repetition reads slick, not
+  human.
+- **Knowledge appears where it is needed**: don't dump background up front.
+  Explain a number when the reader asks about money; explain a rule when a
+  person runs into it. A detour must come back carrying one new thing
+  (evidence, a scale, a counterexample), or it is a knowledge exhibition.
+- **Stop when the reader can catch up**: when the action, quote, or data
+  already carries the feeling, do not append an explanation sentence. Related:
+  AI-flavor A5「句尾肤浅分析」.
+- **Judgment from the front**: state the judgment, then the grounds. Do not
+  stage a wrong answer first just to knock it down (「不是A而是B」and variants
+  are budget-limited and action-level-checked; see
+  `docs/gongzhonghao/ai-flavor-patterns.md` conflict adjudications — calibrate
+  the budget against your own published articles).
+
 ## Fixed Signature
 
 Every article ends with the same one-line persona signature before the CTA.

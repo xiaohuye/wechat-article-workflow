@@ -52,6 +52,14 @@ The two modes share the same research, fact, writing, and publishing gates.
 - Concrete objects include at least three named details such as product names, source lines, prices, dates, screenshots, prompts, or policy clauses.
 - Source friction includes at least one caution, ambiguity, limitation, or do-not-overclaim note.
 - Fair counterpoint is stated before drafting.
+- **Material count gate** (added 2026-08-05, from human-writing): when the
+  planned draft is ≥1200 characters, the article package must list at least
+  five concrete materials, each tagged with its origin (user material, named
+  public source, or verifiable process). The five must form an actual
+  progression, not five adjacent truisms. Under five → research first, ask at
+  most three questions in one round, or shrink to a ~600-character short take.
+  Target length, deadline pressure, and "just write it" do not create
+  materials. Restating one insight four ways is still one material.
 
 ## Title Strategy Generation (required before title acceptance)
 
@@ -154,6 +162,24 @@ Validation data: `articles/publish-log.md`.
 - **Time-anchor check** (added 2026-07-09): verify what each time expression modifies in the source. A window attached to one fact (e.g., "8 个月" modifying a pass-rate rise) must not be reused to anchor a different event (e.g., the gap between two audits). This was the exact miss the first fresh-context review caught.
 - **Conditional-mood check** (added 2026-07-09): source conditionals ("would fail", "if a model...") must stay conditional in the article — do not upgrade them into completed events.
 - **Multiplier check** (added 2026-07-09): 倍数表述（翻 X 倍 / 涨 X 倍）must be recomputed from raw numbers or replaced with the raw number pair. Chinese multiplier phrasing is ambiguous by default; prefer 「从 23.3% 到 80.3%」 over 「翻了 X 倍」.
+- **Product-status staging** (added 2026-08-05, from human-writing reality.md):
+  for news/product claims, record which stage each capability is in —
+  已开放 / 邀请测试 / 宣布即将提供 / 长期愿景 / 行业猜测. Titles may only reach
+  as far as the current fact allows; a 「尚未开放」 admission in the body cannot
+  rescue a title that already oversold. An official announcement answers "what
+  the publisher wants readers to believe"; the article must also answer "what
+  an ordinary reader actually encounters".
+- **Sequence vs. causation vs. motive** (added 2026-08-05, from human-writing
+  reality.md): 先后 only proves order. Do not upgrade it to causation
+  （于是/因此/这让他决定） or to motive (inner monologue) without source support.
+- **Material identity tagging** (added 2026-08-05, from human-writing
+  reality.md): during research, tag each key material as one of five classes —
+  (1) directly proven by a reliable source, (2) self-statement by the company
+  / institution / person involved, (3) third-party recollection or media
+  summary, (4) author inference from materials, (5) currently unknown. Record
+  time, source, and 口径. Classes 2-3 must carry attribution at first
+  appearance in the article; class 5 gets stated once in the body only when
+  the gap changes the reader's judgment.
 
 ### Logic Check
 
@@ -165,7 +191,8 @@ Validation data: `articles/publish-log.md`.
 
 ### AI-Flavor Check
 
-- **Pattern checklist authority**: `docs/gongzhonghao/ai-flavor-patterns.md` (adapted from Humanizer-zh's 24 patterns, added 2026-07-09). Script layer (`python scripts/check_ai_flavor.py`) enforces class A (hard fail) and class B (warnings); this manual pass covers class C items listed there.
+- **Pattern checklist authority**: `docs/gongzhonghao/ai-flavor-patterns.md` (adapted from Humanizer-zh's 24 patterns, added 2026-07-09; human-writing detection items added 2026-08-05, see `docs/gongzhonghao/human-writing-integration.md`). Script layer (`python scripts/check_ai_flavor.py`) enforces class A (hard fail) and class B (warnings); this manual pass covers class C items listed there.
+- **Prose revision pass** (added 2026-08-05): after the draft is complete, run the human-writing revision passes recorded in `templates/review-package.md` → Prose revision pass (compression test, per-paragraph material source, ending test, read-aloud) before the review is finalized.
 - **Shareable-quote adjudication**: the Interaction Design Check below requires exactly 1 designed shareable quote (blockquote + bold). Humanizer's "delete quotable lines" rule applies to everything else — keep the 1 designed quote, rewrite any other accidental aphorisms.
 - Remove generic motivational phrasing.
 - Remove over-neat three-part rhythm when it feels mechanical.
@@ -187,6 +214,12 @@ Validation data: `articles/publish-log.md`.
 - The draft contains a fair counterpoint or caution where the claim could be overread.
 - Ending callbacks to the opening trigger, object, or question.
 - **Author judgment layer exists**: For research/paper analysis articles, check for reality analogies ("this reminds me of..."), assumption reflections ("this assumption fails because..."), or practical implications ("for product managers, this means..."). If the article only contains "paper says + data + conclusion" without author perspective, route to revision.
+- **Model-swappable test** (added 2026-08-05, from human-writing revision.md):
+  mark every paragraph that any other model could have written verbatim.
+  Those paragraphs get a material source, an author trade-off, or a concrete
+  object added — or get cut. Voice comes from choices, not from sprinkled
+  「我觉得」. This is the sharpest single check for residual AI flavor and
+  belongs to the fresh-context reviewer.
 
 **Common failure pattern for paper analysis**:
 - Overuse of "the paper shows/describes/reveals" (>3 instances)
